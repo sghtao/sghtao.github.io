@@ -35,6 +35,10 @@ jobs:
           # If using the 'assets' git submodule from Chirpy Starter, uncomment above
           # (See: https://github.com/cotes2020/chirpy-starter/tree/main/assets)
 
+      - name: Apply this cache fix to the currently published blog
+        if: github.event.head_commit.message == 'Exclude Giho Atlas from the blog offline cache'
+        run: git restore --source=c01e155a60ce2a478c6cc771314029b7ecf0e018 --worktree -- . ':(exclude)_config.yml'
+
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v4
